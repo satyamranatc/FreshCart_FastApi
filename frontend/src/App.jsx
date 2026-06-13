@@ -12,6 +12,7 @@ import CheckoutModal from './components/CheckoutModal';
 import ReceiptModal from './components/ReceiptModal';
 import AdminDashboard from './components/AdminDashboard';
 import AiAssistant from './components/AiAssistant';
+import MouseFollower from './components/MouseFollower';
 
 const API_BASE = 'http://localhost:8000/api';
 
@@ -456,7 +457,7 @@ Provide structured responses using bullet points and bold headers. Keep it conci
       {/* Main Workspace Router */}
       {view === 'store' ? (
         <>
-          <HeroBanner />
+          <HeroBanner setIsChatOpen={setIsChatOpen} />
           
           <CategorySlider 
             categories={categories}
@@ -552,6 +553,9 @@ Provide structured responses using bullet points and bold headers. Keep it conci
         handleSaveApiKey={handleSaveApiKey}
         chatEndRef={chatEndRef}
       />
+
+      {/* Trailing food bubble cursor follower */}
+      <MouseFollower />
     </div>
   );
 }

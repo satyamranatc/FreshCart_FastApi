@@ -55,30 +55,73 @@ FreshCart is a premium full-stack grocery store web application featuring modern
 
 ## ⚙️ Setup & Installation
 
-Follow these steps to run FreshCart locally on your machine:
+Follow these steps to set up and run FreshCart locally on your machine:
 
-### 1. Prerequisite Checks
-Ensure you have `Node.js` (v20+) and `Python` (v3.10+) installed.
+### 1. Prerequisites
+Ensure you have **Node.js** (v20+) and **Python 3** (v3.10+) installed.
 
-### 2. Quick Unified Start
-We've created unified scripts that initialize both servers concurrently, set up process observers, and handle execution window launches.
+### 2. Manual Setup Steps
 
+#### A. Initialize the Backend
+1. Create a Python virtual environment at the root folder:
+   ```bash
+   python3 -m venv .venv
+   ```
+2. Activate the virtual environment:
+   * **macOS / Linux**: `source .venv/bin/activate`
+   * **Windows (CMD)**: `.venv\Scripts\activate.bat`
+3. Install backend dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Initialize and seed the SQLite database:
+   ```bash
+   python -m backend.seed
+   ```
+
+#### B. Initialize the Frontend
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install npm dependencies:
+   ```bash
+   npm install
+   ```
+
+---
+
+### 3. Running the App
+
+#### Option A: Using Unified Scripts (Recommended)
+From the root folder of the project, run:
 * **macOS / Linux**:
-  Simply execute from the root directory:
   ```bash
   ./run.sh
   ```
-
 * **Windows**:
-  Run from the Command Prompt (cmd) or double-click the file in File Explorer:
   ```cmd
   run.bat
   ```
 
-### 3. Verification Paths
-Once up and running, navigate to:
-* **Frontend Web App**: [http://localhost:5173](http://localhost:5173)
-* **Backend API Swagger**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+#### Option B: Manual Startup (Run in separate terminal windows)
+* **Terminal 1: Start Backend (FastAPI)**
+  ```bash
+  .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+  ```
+* **Terminal 2: Start Frontend (React)**
+  ```bash
+  cd frontend
+  npm run dev
+  ```
+
+---
+
+### 4. Verification Paths
+Once started, navigate to:
+* **Storefront Web App**: [http://localhost:5173](http://localhost:5173)
+* **Interactive API Documentation (Swagger)**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
 
 ---
 
